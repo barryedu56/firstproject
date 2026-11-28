@@ -8,7 +8,7 @@ class Page11 extends StatefulWidget {
 }
 
 class _Page11State extends State<Page11> {
-  String nom = "Siradjo Cosmetique";
+  String nom = "Siradjo";
   int age = 24;
   bool isNom = true;
   String titre = 'Etudiant';
@@ -38,15 +38,30 @@ class _Page11State extends State<Page11> {
         body: Center(
           child: Column(
             children: [
-              Text("Bienvenu chez siradjo Cosmetique"),
-              Text("chez MMD Restaurant"),
+              Text("Bienvenu chez siradjo Cosmetique",style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: const[
-                  Text("2026 "),
-                  Text("2027 "),
-                  Text("2028 ")
+                  Text("2026 ",style: TextStyle(fontSize: 25, color: Colors.red),),
+                  Text("2027 ", style: TextStyle(fontSize: 25, color: Colors.amber),),
+                  Text("2028 ", style: TextStyle(fontSize: 25, color: Colors.green),),
+
                 ],
-              )
+              ),
+            Divider(color: Colors.black, thickness: 2,),
+            Text(nom, style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+            ElevatedButton(onPressed: (){
+              if (nom == "Siradjo"){
+                setState(() {
+                  nom = "Fode";
+                });
+              }else if (nom == "Fode"){
+                setState(() {
+                  nom = "Siradjo";
+                });
+              }
+              print(nom);
+            },child: const Text("Appuyez ici"))
             ],
           ),
         ),
