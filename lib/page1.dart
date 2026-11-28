@@ -11,12 +11,26 @@ class _Page11State extends State<Page11> {
   String nom = "Siradjo Cosmetique";
   int age = 24;
   bool isNom = true;
-  String titre = 'Bienvenu';
+  String titre = 'Etudiant';
 
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-        appBar:(AppBar(title: Text(titre, style: TextStyle(fontSize: 25, color: Colors.white, fontWeight: FontWeight.bold)),
+        appBar:(AppBar(title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.school, color: Colors.white,),
+            Text(titre,
+             style: TextStyle(fontSize: 25, 
+             color: Colors.white, 
+             fontWeight: FontWeight.bold, 
+             fontStyle: FontStyle.italic
+             )
+             ),
+             SizedBox(width:10),
+             Icon(Icons.people, color: Colors.white,)
+          ],
+        ),
         centerTitle: true,
         backgroundColor: Colors.green,
         )
